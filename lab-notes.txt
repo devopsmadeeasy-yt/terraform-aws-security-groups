@@ -1,0 +1,6 @@
+Use Terraform 1.11.x, AWS provider 6.0.0. Existing disposable dev VPC from earlier episodes; no instance, load balancer or NAT is created. Replace vpc_id and documentation IP with your actual lab values. terraform init -backend=false and terraform test run a mock-provider plan without deploying resources. To use the live lab, authenticate to your dev profile, plan and inspect the exact resources, and explicitly apply the saved plan. Inspect aws ec2 describe-security-group-rules output. Do not associate the lab group with production workloads. EC2 setup is not part of this episode. The example does not create or configure a web server, routes or DNS. If you attach to a disposable instance, detach this group before destroying it. Retain state until destroy completes. This review cut has not executed the live lab. Expected output is illustrative. References:
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_ingress_rule
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_security_group_egress_rule
+https://developer.hashicorp.com/terraform/language/tests/mocking
